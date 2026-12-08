@@ -25,6 +25,10 @@ Publishing is automated by `.github/workflows/publish.yml`: pushing a tag shaped
    the `Dockerfile`, so a mismatched pair fails the build at the checksum step
    rather than publishing a mislabelled image.
 
+   Also bump the `SW_VERSION` default in `compose.yaml`, `.env.example`,
+   `README.md` and `docs/configuration.md`. Otherwise a fresh clone without a
+   `.env` keeps pulling the previous release.
+
 3. Commit, then tag and push:
 
    ```bash
