@@ -1,6 +1,6 @@
 # SolrWayback in Docker
 
-Runs [SolrWayback](https://github.com/netarchivesuite/solrwayback) 5.4.3 in a
+Runs [SolrWayback](https://github.com/netarchivesuite/solrwayback) 5.5.0 in a
 single container. You supply a folder of WARC files, it indexes them, and you
 browse your archive in the browser.
 

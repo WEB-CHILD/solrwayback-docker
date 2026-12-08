@@ -10,7 +10,7 @@ file is required — every setting has a working default.
 | `SW_SOLR_PORT` | `8990` | Host port for the Solr admin UI. |
 | `SW_HEAP` | `3g` | Solr heap. See memory note below. |
 | `INDEX_THREADS` | `2` | Parallel indexer processes, each a JVM with a 1 GB heap. |
-| `SW_VERSION` | `5.4.3` | Upstream release to build from. |
+| `SW_VERSION` | `5.5.0` | Upstream release to build from. |
 
 Changing a port and running `docker compose up -d` is enough — the property
 files are regenerated on every start.
