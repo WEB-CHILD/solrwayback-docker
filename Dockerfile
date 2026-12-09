@@ -5,7 +5,10 @@
 FROM eclipse-temurin:17-jre
 
 ARG SW_VERSION=5.5.0
-ARG SW_SHA256=ec90763a9f14978d844a9c08eab4328706335e9b5ef0a421b1edf9df6e1542a3
+# Upstream re-uploaded the 5.5.0 zip on 2026-10-05 under the same version
+# (only the bundled warc-indexer jar changed). This is the checksum of that
+# re-upload; images built before then used ec90763a...e1542a3.
+ARG SW_SHA256=f1902ca6923eed98f1478c5df7daadea4f4fd132dd5332226b3515b16aa27c8d
 ARG SW_UID=1000
 
 # Links the published package to its GitHub repository. Without this label the
