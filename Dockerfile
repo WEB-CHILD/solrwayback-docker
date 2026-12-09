@@ -59,7 +59,10 @@ WORKDIR /opt/solrwayback
 
 EXPOSE 8080 8983
 
+# Healthy on any 2xx/3xx, and on 401 so that a login-protected Tomcat still
+# reports healthy.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=5 \
-    CMD curl -fsS "http://localhost:8080/solrwayback/" >/dev/null || exit 1
+    CMD code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080/solrwayback/"); \
+        case "$code" in 2??|3??|401) exit 0 ;; *) exit 1 ;; esac
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

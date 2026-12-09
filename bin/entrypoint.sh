@@ -106,9 +106,11 @@ log "SolrWayback will be available at http://localhost:${SW_HTTP_PORT}/solrwayba
 # files are skipped, so a restart with nothing new costs a couple of seconds.
 if [[ "${AUTO_INDEX:-true}" == "true" ]]; then
     (
+        # 401 counts as up: Tomcat may be configured to require a login.
         for _ in $(seq 1 60); do
-            curl -fsS "http://localhost:${SW_HTTP_INTERNAL_PORT:-8080}/solrwayback/" \
-                >/dev/null 2>&1 && break
+            code=$(curl -s -o /dev/null -w '%{http_code}' \
+                "http://localhost:${SW_HTTP_INTERNAL_PORT:-8080}/solrwayback/" || true)
+            case "$code" in 2??|3??|401) break ;; esac
             sleep 5
         done
         log "auto-index: checking for new WARCs"

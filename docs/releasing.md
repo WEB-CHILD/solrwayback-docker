@@ -38,10 +38,17 @@ Publishing is automated by `.github/workflows/publish.yml`: pushing a tag shaped
    ```
 
 Watch the run on the repository's **Actions** tab. Each run pushes two tags:
-`:5.5.0` (immutable, what `compose.yaml` pins) and `:latest` (a moving
+`:5.5.0` (what `compose.yaml` pins) and `:latest` (a moving
 pointer). Both are built for `linux/amd64` **and** `linux/arm64`, which is not
 optional: a single-architecture image fails outright on the other kind of
 machine.
+
+A version tag always holds the same SolrWayback release, but it can be rebuilt
+to ship a fix to this repo's own files (`entrypoint.sh`, `index`, the
+`Dockerfile`). Use **Run workflow** with the version left empty: it rebuilds the
+version pinned in the `Dockerfile` and overwrites its tag. Users pick the fix up
+with `docker compose pull && docker compose up -d`; their index is kept and
+needs no reindex. A new SolrWayback release always gets a new tag.
 
 To rebuild without a new version — after a `Dockerfile` fix, say — use the
 **Run workflow** button on the Actions tab instead of tagging.
