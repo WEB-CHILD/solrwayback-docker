@@ -10,7 +10,7 @@
 #
 # No personal access token is needed: GitHub mints a scoped token for each run.
 
-name: Publish image
+name: Solrwayback 5.5.0 modified
 
 on:
   # Any tag shaped like v5.4.3 triggers a publish.
